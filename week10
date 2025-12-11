@@ -1,0 +1,31 @@
+def parse_game_log(score_log):
+    game_dict = {}
+
+    for entry in score_log:
+        name, play, points = entry.split("#")
+        points = int(points)
+
+        if name not in game_dict:
+            game_dict[name] = []
+     game_dict[name].append((play, points))
+
+    return game_dict
+
+def print_player_totals(game_dict):
+    for player in game_dict:
+        total = 0
+        for play, points in game_dict[player]:
+            total += points
+        print(f"{player}: {total} points total")
+
+score_log = [
+    "Jordan#Dunk#2",
+    "Curry#3Pointer#3",
+    "Jordan#FreeThrow#1",
+    "LeBron#Layup#2",
+    "Curry#Layup#2",
+    "LeBron#3Pointer#3"
+]
+
+game_dict = parse_game_log(score_log)
+print_player_totals(game_dict)
